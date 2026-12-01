@@ -49,7 +49,7 @@ published at venues such as **ICML** and **ICASSP**.
 
 | Year | Venue | Title |
 | :--- | :---- | :---- |
-| 2026 | CVPR (subm.) | [**Anchored and Aging: A Deep Dive into What Attention Sinks Do in Next-Scale Visual Autoregression**](https://g1239.github.io/DeepSink/) |
+| 2026 | CVPR (subm.) | [**Anchored and Aging: A Deep Dive into What Attention Sinks Do in Next-Scale Visual Autoregression**](https://ryanskytree.github.io/homepage/publication/2026-12-01-deepsink) |
 | 2026 | ICML 2026 | **WatchLog: From a Glimpse to Decision** — Rapid Event Reasoning in EDR Logs with Multimodal LLMs |
 | 2026 | TPAMI (subm.) | **AL-GNN: Privacy-Preserving and Replay-Free Continual Graph Learning via Analytic Learning** |
 | 2026 | ICASSP 2026 *(oral)* | **Enhanced Graph Neural Networks Using K-Hop Gaussian Diffusion** |
