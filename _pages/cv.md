@@ -42,6 +42,63 @@ redirect_from:
   margin-bottom: 0.3rem;
 }
 
+.cv-education {
+  border-bottom: 1px solid var(--global-border-color, #e1e4e8);
+}
+
+.cv-education summary {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cv-education summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-education summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.35rem 0 0.15rem;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  transform: rotate(45deg);
+}
+
+.cv-education[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.cv-education summary img {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+.cv-education-name {
+  display: block;
+}
+
+.cv-education-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  font-size: 0.875em;
+}
+
+.cv-education-body {
+  padding: 0 0 0.75rem 3.5rem;
+}
+
+.cv-education-body p {
+  margin: 0 0 0.35rem;
+}
+
 @media (max-width: 600px) {
   .cv-entry {
     flex-direction: column;
@@ -174,49 +231,40 @@ redirect_from:
 
 # Education
 
-<div class="cv-entry">
-  <div class="cv-entry-logo">
-    <img src="{{ base_path }}/images/logos/usm_logo.png" alt="USM Logo">
-  </div>
-  <div class="cv-entry-content">
-    <h2>Universiti Sains Malaysia (USM)</h2>
+<details class="cv-education">
+  <summary>
+    <img src="{{ base_path }}/images/logos/usm_logo.png" alt="">
+    <span>
+      <strong class="cv-education-name">Universiti Sains Malaysia (USM)</strong>
+      <span class="cv-education-meta">
+        <span>GPA 3.3 / 4.0</span>
+        <span><time datetime="2023-10">Oct 2023</time> – <time datetime="2025-03">Mar 2025</time></span>
+      </span>
+    </span>
+  </summary>
+  <div class="cv-education-body">
     <p><strong>Master of Computer Science</strong></p>
-    <p>Oct 2023 – Mar 2025</p>
-    <p>GPA: 3.3 / 4.0</p>
-    <p><em>Relevant Courses:</em></p>
-    <ul>
-      <li>Deep Learning</li>
-      <li>Multimodal Learning</li>
-      <li>Internet of Things</li>
-      <li>Algorithm Design</li>
-    </ul>
+    <p><strong>Relevant Courses</strong> · Deep Learning, Multimodal Learning, Internet of Things, Algorithm Design</p>
   </div>
-</div>
+</details>
 
----
-
-<div class="cv-entry">
-  <div class="cv-entry-logo">
-    <img src="{{ base_path }}/images/logos/yit_logo.png" alt="YIT Logo">
-  </div>
-  <div class="cv-entry-content">
-    <h2>Yingkou Institute of Technology</h2>
+<details class="cv-education">
+  <summary>
+    <img src="{{ base_path }}/images/logos/yit_logo.png" alt="">
+    <span>
+      <strong class="cv-education-name">Yingkou Institute of Technology</strong>
+      <span class="cv-education-meta">
+        <span>GPA 3.2 / 4.0</span>
+        <span><time datetime="2018-09">Sep 2018</time> – <time datetime="2022-06">Jun 2022</time></span>
+      </span>
+    </span>
+  </summary>
+  <div class="cv-education-body">
     <p><strong>Bachelor of Intelligent Science and Technology</strong></p>
-    <p>Sep 2018 – Jun 2022</p>
-    <p>GPA: 3.2 / 4.0</p>
-    <p><em>Honors:</em></p>
-    <ul>
-      <li>Outstanding Graduate</li>
-    </ul>
-    <p><em>Relevant Courses:</em></p>
-    <ul>
-      <li>Machine Learning</li>
-      <li>Data Mining</li>
-      <li>Big Data Analytics</li>
-      <li>Data Visualization</li>
-    </ul>
+    <p><strong>Honors</strong> · Outstanding Graduate</p>
+    <p><strong>Relevant Courses</strong> · Machine Learning, Data Mining, Big Data Analytics, Data Visualization</p>
   </div>
-</div>
+</details>
 
 ---
 
@@ -281,15 +329,7 @@ redirect_from:
     <p>Feb 2025 – Jun 2025</p>
     <h3>Project</h3>
     <p>Multimodal Financial Shared-Service LLM System</p>
-    <h3>Technologies</h3>
-    <ul>
-      <li>Qwen</li>
-      <li>LoRA</li>
-      <li>SFT</li>
-      <li>OCR</li>
-      <li>YOLOv5</li>
-      <li>PyTorch</li>
-    </ul>
+    <p><strong>Technologies</strong> · Qwen, LoRA, SFT, OCR, YOLOv5, PyTorch</p>
     <h3>Contributions</h3>
     <ul>
       <li>Fine-tuned multimodal LLMs (e.g., Qwen-VL, LLaVA) using LoRA and SFT for logistics and financial document understanding, improving information extraction accuracy from 85% to 96%.</li>
@@ -310,15 +350,7 @@ redirect_from:
     <h2>Lazada</h2>
     <p><strong>Data Mining & Recommendation Intern</strong></p>
     <p>Jun 2024 – Dec 2024</p>
-    <h3>Technologies</h3>
-    <ul>
-      <li>PCA</li>
-      <li>LDA</li>
-      <li>SVM</li>
-      <li>KNN</li>
-      <li>XGBoost</li>
-      <li>Collaborative Filtering</li>
-    </ul>
+    <p><strong>Technologies</strong> · PCA, LDA, SVM, KNN, XGBoost, Collaborative Filtering</p>
     <h3>Contributions</h3>
     <ul>
       <li>Conducted deep-dive CTR and CVR analysis on user behavior data to identify key features driving user engagement and conversion.</li>
@@ -386,34 +418,13 @@ redirect_from:
 
 # Technical Skills
 
-## Programming Languages
+**Programming Languages** · Python, C++, SQL
 
-* Python
-* C++
-* SQL
+**Frameworks** · PyTorch, PyTorch Geometric, DGL, Scikit-Learn
 
-## Frameworks
+**Research Areas** · Graph Neural Networks, Continual Learning, Large Language Models, Multimodal Learning, AI Security
 
-* PyTorch
-* PyTorch Geometric
-* DGL
-* Scikit-Learn
-
-## Research Areas
-
-* Graph Neural Networks
-* Continual Learning
-* Large Language Models
-* Multimodal Learning
-* AI Security
-
-## Tools
-
-* Linux
-* Git
-* LaTeX
-* Docker
-* LlamaFactory
+**Tools** · Linux, Git, LaTeX, Docker, LlamaFactory
 
 ---
 
