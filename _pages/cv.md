@@ -299,20 +299,26 @@ redirect_from:
     <h3>NDR Large Model Distillation</h3>
     <p><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Prepared network alert data and fine-tuned language models for structured triage of HTTP requests and responses in a network detection and response (NDR) workflow.</li>
-      <li>Evaluated model decisions across confirmed attacks, unsuccessful attempts, and false positives, with a focus on errors in underrepresented classes.</li>
+      <li>Prepared network alert records and fine-tuned language models for triage in network detection and response (NDR).</li>
+      <li>Structured the model output around HTTP request evidence, HTTP response evidence, and a verdict distinguishing successful attacks, unsuccessful attempts, and false positives.</li>
+      <li>Evaluated verdicts by class to identify errors on underrepresented alerts and cases where the available evidence could support more than one verdict.</li>
+      <li>Separated evidence-supported examples from ambiguous cases during label review, yielding a set of candidates for training and a separate set for further review.</li>
     </ul>
     <h3>EDR Log Analysis Skills</h3>
     <p><time datetime="2026-09">Sep 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Developed a reusable agent skill for endpoint detection and response (EDR) log triage that links benign or malicious verdicts to the underlying event evidence.</li>
-      <li>Benchmarked the workflow across agent frameworks and base models, comparing detection quality, false positives, and runtime overhead.</li>
+      <li>Developed a reusable agent skill for triaging endpoint detection and response (EDR) logs and assigning benign or malicious verdicts.</li>
+      <li>Standardized evidence reporting so reviewers could trace each verdict back to the underlying endpoint events.</li>
+      <li>Benchmarked the same workflow across agent frameworks and base models, comparing missed detections, false positives, and runtime overhead.</li>
+      <li>Found that framework rankings changed with the base model, with different pairings favoring recall or fewer false alarms.</li>
     </ul>
     <h3>SkillSafe</h3>
     <p><time datetime="2026-10">Oct 2026</time> – Present</p>
     <ul>
-      <li>Developing a model for assessing security risks in agent skills, including risk annotation and severity classification.</li>
-      <li>Evaluating LoRA fine-tuning, model quantization, and inference optimizations for the risk assessment workflow.</li>
+      <li>Developing a model that classifies the severity of security risks in agent skills from structured reports.</li>
+      <li>Fine-tuning models with LoRA and refining annotations for adjacent risk levels. Evaluating binary risk detection and severity classification separately.</li>
+      <li>Comparing full-precision and quantized inference, including whether a shared quantized base can serve multiple LoRA adapters.</li>
+      <li>Benchmarked the shared quantized base with existing adapters and observed similar overall classification quality to the full-precision baseline on the same validation set, with a throughput trade-off in that setup.</li>
     </ul>
   </div>
 </div>
