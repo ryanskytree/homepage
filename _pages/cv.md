@@ -127,6 +127,12 @@ redirect_from:
 
 .archive .cv-education-name { margin: 0; font-size: 1.12rem; }
 
+.archive .cv-education-name a:any-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
 .cv-education-meta, .cv-entry-content p:has(time), .cv-entry-content > h2 + p + p {
   color: var(--global-text-color);
   color: color-mix(in srgb, var(--global-text-color) 88%, var(--global-bg-color));
@@ -151,9 +157,6 @@ redirect_from:
 .cv-entry-content li { margin: 0.25rem 0; }
 .cv-entry-content h3:has(+ p time) { border-top: 1px solid var(--global-border-color); padding-top: 1rem; }
 
-.cv-publication-list .publication-card__poster { display: none; }
-.cv-publication-list .publication-card__meta { margin-bottom: 0.25rem; }
-.cv-publication-list h3 { font-size: 1.08rem; }
 
 @media (max-width: 600px) {
   .cv-entry { display: block; }
@@ -172,8 +175,6 @@ redirect_from:
   <a href="#research-experience"><span class="cv-nav-icon" aria-hidden="true">🔬</span>Research Experience</a>
   <a href="#technical-skills"><span class="cv-nav-icon" aria-hidden="true">🛠️</span>Technical Skills</a>
   <a href="#awards-and-honors"><span class="cv-nav-icon" aria-hidden="true">🏆</span>Awards and Honors</a>
-  <a href="#academic-vision"><span class="cv-nav-icon" aria-hidden="true">🌍</span>Academic Vision</a>
-  <a href="#publications"><span class="cv-nav-icon" aria-hidden="true">📚</span>Publications</a>
 </nav>
 
 # Education
@@ -186,6 +187,7 @@ redirect_from:
       <span class="cv-education-meta">GPA 3.3 / 4.0</span>
       <span class="cv-education-meta"><time datetime="2023-10">Oct 2023</time> – <time datetime="2025-03">Mar 2025</time></span>
     </div>
+    <p>Master of Computer Science</p>
   </div>
 </div>
 
@@ -197,6 +199,7 @@ redirect_from:
       <span class="cv-education-meta">GPA 3.2 / 4.0</span>
       <span class="cv-education-meta"><time datetime="2018-09">Sep 2018</time> – <time datetime="2022-06">Jun 2022</time></span>
     </div>
+    <p>Bachelor of Intelligent Science and Technology</p>
   </div>
 </div>
 
@@ -416,20 +419,6 @@ redirect_from:
 
 * Outstanding Graduate
 * Outstanding Communist Youth League Member
-
-# Academic Vision
-
-* Multimodal Large Language Models
-* Multi-Agent Collaboration
-* Continual Learning
-* Graph Learning
-* AI Security
-
-# Publications
-
-  <div class="cv-publication-list"><ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul></div>
 
 [Back to top](#cv-top)
 
