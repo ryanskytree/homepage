@@ -23,11 +23,7 @@ redirect_from:
   text-wrap: pretty;
 }
 
-.archive > h1.page__title {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 4vw, 2.65rem);
-  letter-spacing: -0.035em;
-}
+.archive > h1.page__title { display: none; }
 
 .archive > h1:not(.page__title) {
   margin: 2.4rem 0 1rem;
@@ -54,6 +50,32 @@ redirect_from:
 
 .archive .cv-nav a { text-underline-offset: 0.2em; }
 
+@media (min-width: 64em) {
+  .archive {
+    --cv-nav-width: 9.25rem;
+    --cv-nav-gap: 1.5rem;
+    padding-inline-end: calc(var(--cv-nav-width) + var(--cv-nav-gap));
+  }
+
+  .cv-nav {
+    position: sticky;
+    top: 5rem;
+    float: right;
+    width: var(--cv-nav-width);
+    margin-inline-end: calc(-1 * (var(--cv-nav-width) + var(--cv-nav-gap)));
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--global-border-color);
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .archive > #education { margin-top: 0; }
+}
+
 .cv-entry, .cv-education {
   display: grid;
   grid-template-columns: 2.8rem minmax(0, 1fr);
@@ -78,7 +100,8 @@ redirect_from:
 .archive .cv-education-name { margin: 0; font-size: 1.12rem; }
 
 .cv-education-meta, .cv-entry-content p:has(time), .cv-entry-content > h2 + p + p {
-  color: var(--global-text-color-light);
+  color: var(--global-text-color);
+  color: color-mix(in srgb, var(--global-text-color) 88%, var(--global-bg-color));
   font-size: 0.875rem;
 }
 
@@ -114,7 +137,8 @@ redirect_from:
 }
 </style>
 
-<nav class="cv-nav" id="cv-top" aria-label="CV contents">
+<div id="cv-top"></div>
+<nav class="cv-nav" aria-label="CV contents">
   <a href="#education">Education</a>
   <a href="#work-experience">Work Experience</a>
   <a href="#research-experience">Research Experience</a>
