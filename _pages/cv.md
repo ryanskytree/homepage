@@ -172,6 +172,7 @@ redirect_from:
 <nav class="cv-nav" aria-label="CV contents">
   <a href="#education"><span class="cv-nav-icon" aria-hidden="true">🎓</span>Education</a>
   <a href="#work-experience"><span class="cv-nav-icon" aria-hidden="true">💼</span>Work Experience</a>
+  <a href="#internship-experience"><span class="cv-nav-icon" aria-hidden="true">🎒</span>Internship Experience</a>
   <a href="#research-experience"><span class="cv-nav-icon" aria-hidden="true">🔬</span>Research Experience</a>
   <a href="#technical-skills"><span class="cv-nav-icon" aria-hidden="true">🛠️</span>Technical Skills</a>
   <a href="#awards-and-honors"><span class="cv-nav-icon" aria-hidden="true">🏆</span>Awards and Honors</a>
@@ -283,7 +284,7 @@ redirect_from:
   </div>
 </div>
 
----
+# Internship Experience
 
 <div class="cv-entry">
   <div class="cv-entry-logo">
