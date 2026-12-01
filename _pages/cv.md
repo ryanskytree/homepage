@@ -42,6 +42,15 @@ redirect_from:
   margin-bottom: 0.3rem;
 }
 
+.cv-project-label {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.cv-project-label + p,
+.cv-project-label + ul {
+  margin-top: 0;
+}
+
 .cv-education {
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
@@ -251,46 +260,70 @@ redirect_from:
     <p>Aug 2025 – Present</p>
     <h3>WatchLog (EDR Log Security Analysis Framework) <span class="venue-chip">ICML 2026</span> <span class="oral-chip">Regular</span></h3>
     <p><time datetime="2025-08">Aug 2025</time> – <time datetime="2025-12">Dec 2025</time></p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>Long endpoint detection and response (EDR) logs are costly to analyze and make it difficult to trace a security verdict back to specific events. WatchLog classifies threats and explains its decisions on sequences of up to one million tokens.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Proposed and developed <strong>WatchLog</strong>, a multimodal LLM framework that transforms ultra-long EDR log sequences (up to 1M tokens) into video-like structures for efficient and interpretable event reasoning.</li>
-      <li>Designed a novel <code>kvEmbedding</code> layer to encode key-value log events into image tensors, and applied temporal cross-attention to compress long sequences into fixed-length representations, significantly reducing computational overhead.</li>
-      <li>Implemented a three-stage training pipeline (image-event alignment, video-log alignment, and supervised fine-tuning) to simultaneously output threat categories and natural language reasoning traces.</li>
-      <li>Achieved <strong>99.8% binary classification accuracy</strong> and <strong>100% recall</strong> on the custom EDR8M-20R dataset, outperforming traditional methods and fine-tuned LLMs.</li>
-      <li>Reduced inference latency by <strong>over 200x</strong> (first-token latency of 1.11s) and GPU memory usage by <strong>50.6%</strong> (48.6GB for 1024K tokens) compared to Qwen2.5-7B, enabling single-GPU processing of million-token logs.</li>
+      <li>Designed a <code>kvEmbedding</code> layer to encode key–value events as image tensors, then used temporal cross-attention to compress the resulting video-like sequences into fixed-length representations.</li>
+      <li>Trained the model in three stages: image–event alignment, video–log alignment, and supervised fine-tuning for threat classification and natural-language explanations.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>Reached <strong>99.8% binary classification accuracy</strong> and <strong>100% recall</strong> on EDR8M-20R, outperforming traditional methods and fine-tuned LLM baselines.</li>
+      <li>Compared with Qwen2.5-7B, achieved <strong>over 200× lower first-token latency</strong> (1.11 s) and used <strong>50.6% less GPU memory</strong> (48.6 GB for 1,024K tokens), enabling single-GPU processing of million-token logs.</li>
     </ul>
     <h3>PSIFrame (Self-Evolving LLM Multi-Agent Framework)</h3>
     <p><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-04">Apr 2026</time></p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>Static workflows and flat tool selection make it hard for agents to adapt when tasks or environments change. PSIFrame routes tasks to relevant tools and revises plans as execution feedback arrives.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Developed <strong>PSIFrame</strong>, a self-evolving multi-agent framework designed to overcome the limitations of static workflows and flat tool selection in dynamic, open-world environments.</li>
-      <li>Constructed a hierarchical Taxonomy Graph for tool organization, enabling top-down, task-aware routing through functional and executable agents.</li>
-      <li>Integrated Monte Carlo Tree Search (MCTS) with an adversarial debate module for adaptive planning, execution, and dynamic backtracking based on environmental feedback.</li>
-      <li>Improved tool retrieval <strong>NDCG@10 by 21.3%</strong> and <strong>Recall@10 by 19.8%</strong> on the MetaTool dataset, while <strong>reducing token consumption by ~50%</strong>.</li>
-      <li>Achieved an <strong>80.0% task success rate</strong> on a custom open-world multi-agent benchmark (BenchVerse), significantly outperforming baselines like MetaAgent (68.0%).</li>
+      <li>Built a hierarchical taxonomy graph for tools so agents can route tasks from functional categories down to executable tools.</li>
+      <li>Combined Monte Carlo Tree Search (MCTS) with an adversarial debate module to guide planning and backtrack when execution feedback calls for a different approach.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>On MetaTool, improved <strong>NDCG@10 by 21.3%</strong> and <strong>Recall@10 by 19.8%</strong>, while reducing token consumption by <strong>about 50%</strong>.</li>
+      <li>On the BenchVerse open-world benchmark, achieved an <strong>80.0% task success rate</strong> versus <strong>68.0%</strong> for MetaAgent.</li>
     </ul>
     <h3>NDR Large Model Distillation</h3>
     <p><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>Network detection and response (NDR) alerts require analysts to determine whether an attack succeeded, failed, or was a false positive. The model uses HTTP request and response evidence to produce a structured explanation and verdict.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Used <strong>DeepSeek and GPT</strong> to annotate network detection and response (NDR) alerts with evidence-based rationales and final verdicts.</li>
-      <li>Fine-tuned <strong>Qwen3.5-9B</strong> with LLaMA-Factory on reasoning-annotated examples for alert triage.</li>
-      <li>Structured model outputs around HTTP request and response evidence and a three-class verdict: successful attack, unsuccessful attempt, or false positive.</li>
-      <li>Used class-level confusion analysis to review underrepresented verdicts and separated examples with sufficient evidence from ambiguous cases before selecting training candidates.</li>
-      <li>In a November 2026 follow-up, identified <strong>65 training candidates from 1,365 targeted reviews</strong>. On the full 10,000-alert set, agreement with the original labels was <strong>77.93%</strong> in review v4 versus <strong>73.80%</strong> in v3, including provisional verdicts.</li>
+      <li>Used <strong>DeepSeek and GPT</strong> to annotate alerts with evidence-based reasoning and final verdicts. Reviewed class-level errors and separated examples with sufficient evidence from ambiguous cases.</li>
+      <li>Fine-tuned <strong>Qwen3.5-9B</strong> with LoRA in LLaMA-Factory on reasoning-annotated examples, training it to produce structured request analysis, response analysis, and a three-class verdict.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>The latest fine-tuned model achieved <strong>91.13% three-class accuracy</strong> on a test set of <strong>approximately 10,000 alerts</strong>.</li>
     </ul>
     <h3>EDR Log Analysis Skills</h3>
     <p><time datetime="2026-09">Sep 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>EDR triage requires analysts to determine whether endpoint activity is benign or malicious and to verify the evidence behind each verdict. This project packages that process as a reusable agent skill.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Developed a reusable agent skill for endpoint detection and response (EDR) log triage, producing benign or malicious verdicts with supporting event evidence.</li>
-      <li>Standardized evidence reporting so reviewers could trace each verdict back to the underlying endpoint events.</li>
-      <li>Benchmarked <strong>Claude Code and Codex</strong> with three base models (GLM52, DSv4Pro, and DSv41Flash) on the same <strong>200-sample evaluation set</strong>, comparing missed detections, false positives, and runtime.</li>
-      <li>Achieved <strong>99.0% accuracy</strong> and <strong>98.0% malicious-event recall</strong> with Claude Code and DSv41Flash, the highest-accuracy pairing in the benchmark. Framework rankings varied with the base model.</li>
+      <li>Standardized event analysis and evidence reporting so reviewers could trace each verdict back to the underlying endpoint events.</li>
+      <li>Benchmarked <strong>Claude Code and Codex</strong> with GLM52, DSv4Pro, and DSv41Flash on the same <strong>200-sample evaluation set</strong>, comparing missed detections, false positives, and runtime.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>Claude Code with DSv41Flash achieved the highest accuracy, at <strong>99.0%</strong>, with <strong>98.0% recall</strong> for malicious activity. Framework rankings varied by base model.</li>
     </ul>
     <h3>SkillSafe</h3>
     <p><time datetime="2026-10">Oct 2026</time> – Present</p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>Agent skills need security review before use. SkillSafe analyzes structured reports to detect risks and assign a severity level, supporting both binary screening and five-level classification.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Developing a model that classifies the severity of security risks in agent skills from structured reports.</li>
-      <li>Fine-tuning <strong>Qwen3.5-2B and Qwen3.5-4B</strong> with supervised LoRA training and refining labels at adjacent severity boundaries. Evaluating binary risk detection and five-level severity classification separately.</li>
-      <li>Compared an AWQ-quantized merged model with an RTN-quantized base that can serve multiple LoRA adapters. Benchmarked the 4B RTN base and BF16 baseline with the same adapter.</li>
-      <li>On the same <strong>914-example validation set</strong>, RTN versus BF16 reached <strong>84.14% vs. 83.92%</strong> five-class accuracy and <strong>93.11% vs. 93.22%</strong> binary accuracy. Output throughput was <strong>485 vs. 535 tokens/s</strong>.</li>
+      <li>Fine-tuned <strong>Qwen3.5-2B and Qwen3.5-4B</strong> with supervised LoRA training and refined annotations at adjacent severity boundaries.</li>
+      <li>Compared a merged AWQ-quantized model with a shared RTN-quantized base that supports multiple LoRA adapters. Evaluated the 4B RTN and BF16 bases with the same adapter and validation set.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>On <strong>914 validation examples</strong>, RTN versus BF16 reached <strong>84.14% vs. 83.92%</strong> five-class accuracy and <strong>93.11% vs. 93.22%</strong> binary accuracy. Output throughput was <strong>485 vs. 535 tokens/s</strong>.</li>
     </ul>
   </div>
 </div>
@@ -305,15 +338,19 @@ redirect_from:
     <h2>SF Technology</h2>
     <p><strong>AI Engineer Intern</strong></p>
     <p>Feb 2025 – Jun 2025</p>
-    <h3>Project</h3>
-    <p>Multimodal Financial Shared-Service LLM System</p>
-    <p><strong>Technologies</strong> · Qwen, LoRA, SFT, OCR, YOLOv5, PyTorch</p>
-    <h3>Contributions</h3>
+    <h3>Multimodal Financial Shared-Service LLM System</h3>
+    <p><strong>Technologies</strong> · Qwen-VL, LLaVA, LoRA, SFT, OCR, YOLOv5, CRNN, PyTorch</p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>Financial shared-service teams manually extract and verify information from logistics documents, invoices, and receipts. The system automates document understanding and verification.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Fine-tuned multimodal LLMs (e.g., Qwen-VL, LLaVA) using LoRA and SFT for logistics and financial document understanding, improving information extraction accuracy from 85% to 96%.</li>
-      <li>Built and optimized OCR pipelines using YOLOv5 and CRNN for complex invoice and receipt parsing, increasing parsing precision by 15% and reducing processing time per document by 40%.</li>
-      <li>Applied object detection models for automated cargo verification and anomaly detection, enhancing the robust performance of the vision system under varying lighting conditions.</li>
-      <li>Integrated multimodal reasoning capabilities into financial shared-service workflows, reducing manual verification workload by 60%.</li>
+      <li>Fine-tuned multimodal LLMs such as Qwen-VL and LLaVA with LoRA and supervised fine-tuning for document understanding.</li>
+      <li>Built invoice and receipt OCR pipelines with YOLOv5 and CRNN, applied object detection to cargo verification under varying lighting, and integrated multimodal reasoning into financial workflows.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>Raised information extraction accuracy from <strong>85% to 96%</strong>. Improved OCR parsing precision by <strong>15%</strong> and reduced per-document processing time by <strong>40%</strong>.</li>
+      <li>Reduced manual verification workload by <strong>60%</strong> after integrating multimodal reasoning into the workflow.</li>
     </ul>
   </div>
 </div>
@@ -328,13 +365,19 @@ redirect_from:
     <h2>Lazada</h2>
     <p><strong>Data Mining & Recommendation Intern</strong></p>
     <p>Jun 2024 – Dec 2024</p>
-    <p><strong>Technologies</strong> · PCA, LDA, SVM, KNN, XGBoost, Collaborative Filtering</p>
-    <h3>Contributions</h3>
+    <h3>E-commerce Recommendation and Ranking</h3>
+    <p><strong>Technologies</strong> · PCA, LDA, SVM, KNN, XGBoost, LightGBM, Collaborative Filtering</p>
+    <h4 class="cv-project-label">Project Background</h4>
+    <p>E-commerce recommendation systems need to improve click-through and conversion while serving users and items with limited interaction history.</p>
+    <h4 class="cv-project-label">Solution</h4>
     <ul>
-      <li>Conducted deep-dive CTR and CVR analysis on user behavior data to identify key features driving user engagement and conversion.</li>
-      <li>Built and deployed robust recommendation and ranking models using XGBoost and LightGBM, improving overall CTR by 12% and CVR by 8%.</li>
-      <li>Implemented collaborative filtering algorithms (UserCF, ItemCF) and matrix factorization techniques (SVD, NMF) to alleviate the cold-start problem, increasing recommendation coverage by 20%.</li>
-      <li>Applied Learning-to-Rank (L2R) techniques to optimize the ranking phase of the recommendation pipeline, yielding a 5% improvement in NDCG@10.</li>
+      <li>Analyzed click-through and conversion data to identify engagement features and deployed recommendation and ranking models with XGBoost and LightGBM.</li>
+      <li>Used user- and item-based collaborative filtering and SVD/NMF matrix factorization to address cold start. Applied learning-to-rank methods to improve ranking quality.</li>
+    </ul>
+    <h4 class="cv-project-label">Results</h4>
+    <ul>
+      <li>The deployed models improved overall <strong>CTR by 12%</strong> and <strong>CVR by 8%</strong>.</li>
+      <li>Increased recommendation coverage by <strong>20%</strong> and improved <strong>NDCG@10 by 5%</strong> through ranking optimization.</li>
     </ul>
   </div>
 </div>
