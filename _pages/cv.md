@@ -251,13 +251,21 @@ redirect_from:
     <h3>NDR Large Model Distillation</h3>
     <p><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Analyzed NDR log data and fine-tuned Qwen3-14B using LlamaFactory with a CoE architecture.</li>
-      <li>Optimized algorithms to address long-tail class distributions.</li>
+      <li>Prepared network alert data and fine-tuned language models for structured triage of HTTP requests and responses in a network detection and response (NDR) workflow.</li>
+      <li>Evaluated model decisions across confirmed attacks, unsuccessful attempts, and false positives, with a focus on errors in underrepresented classes.</li>
     </ul>
     <h3>EDR Log Analysis Skills</h3>
     <p><time datetime="2026-09">Sep 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
+    <ul>
+      <li>Developed a reusable agent skill for endpoint detection and response (EDR) log triage that links benign or malicious verdicts to the underlying event evidence.</li>
+      <li>Benchmarked the workflow across agent frameworks and base models, comparing detection quality, false positives, and runtime overhead.</li>
+    </ul>
     <h3>SkillSafe</h3>
     <p><time datetime="2026-10">Oct 2026</time> – Present</p>
+    <ul>
+      <li>Developing a model for assessing security risks in agent skills, including risk annotation and severity classification.</li>
+      <li>Evaluating LoRA fine-tuning, model quantization, and inference optimizations for the risk assessment workflow.</li>
+    </ul>
   </div>
 </div>
 
