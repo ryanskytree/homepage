@@ -17,6 +17,23 @@ Feel free to reach out to me at <a href="mailto:xling.zhang@outlook.com">xling.z
 
 ---
 
+## Selected Publications
+
+<ul>
+{% assign recent_publications = site.publications | sort: "date" | reverse %}
+{% for publication in recent_publications limit: 3 %}
+  {% assign publication_url = publication.link | default: publication.url %}
+  {% unless publication.link %}
+    {% assign publication_url = publication_url | relative_url %}
+  {% endunless %}
+  <li><a href="{{ publication_url | escape }}">{{ publication.title | escape }}</a> · {{ publication.venue | escape }}</li>
+{% endfor %}
+</ul>
+
+[View all publications]({{ '/publications/' | relative_url }})
+
+---
+
 # Research Interests
 
 *   Continual Learning
