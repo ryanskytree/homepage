@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>Algorithm Engineer @ 360 Company</b><br/>
+  <b>Large Model Algorithm Engineer @ 360 Digital Security Group</b><br/>
   Multimodal LLMs · Multi-Agent Collaboration · Continual Learning · Graph Learning · AI Security
 </p>
 
@@ -23,7 +23,7 @@
 This repository hosts my personal academic & professional homepage, built with the
 [Academic Pages](https://academicpages.github.io/) theme (a Jekyll fork of Minimal Mistakes).
 
-I am an **Algorithm Engineer at 360 Company**.
+I am a **Large Model Algorithm Engineer at 360 Digital Security Group**.
 
 I received my Master of Computer Science from **Universiti Sains Malaysia (USM)**, and have
 worked with the **Shenzhen Institute of Advanced Technology (SIAT), Chinese Academy of Sciences**

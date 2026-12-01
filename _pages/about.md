@@ -9,9 +9,9 @@ redirect_from:
 
 ## Biography
 
-I am **Xuling Zhang**, an Algorithm Engineer at 360 Company.
+I am **Xuling Zhang**, a **Large Model Algorithm Engineer** at 360 Digital Security Group. I train and evaluate language models that help security analysts interpret endpoint logs and triage network alerts. My work also covers multi-agent planning and assessing the security risks of agent skills.
 
-My academic journey includes pursuing a Master of Computer Science at Universiti Sains Malaysia (USM). I had the privilege of being a visiting student at Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, mentored by <a href="https://minyang.me/">Prof. Min Yang</a> and <a href="https://www.xinhai.co/">Prof. Minghuan Tan</a>. Additionally, I gained valuable experience as an intern at The Hong Kong University of Science and Technology (Guangzhou) under the guidance of <a href="https://yangmenglinsite.github.io/">Prof. Menglin Yang</a>. My work has been published in leading conferences such as ICASSP and ICML.
+I earned my **Master of Computer Science** at Universiti Sains Malaysia (USM). As a visiting student at the Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, I worked with [Prof. Min Yang](https://minyang.me/) and [Prof. Minghuan Tan](https://www.xinhai.co/) on multimodal model alignment. At the Hong Kong University of Science and Technology (Guangzhou), I studied continual graph learning under the supervision of [Prof. Menglin Yang](https://yangmenglinsite.github.io/).
 
 Feel free to reach out to me at <a href="mailto:xling.zhang@outlook.com">xling.zhang@outlook.com</a>.
 
@@ -34,7 +34,7 @@ Feel free to reach out to me at <a href="mailto:xling.zhang@outlook.com">xling.z
     <div class="timeline-date">Aug 2025 – Present</div>
     <div class="timeline-content">
       <img class="timeline-logo" src="/homepage/images/logos/360_logo.png" alt="360 Company Logo">
-      <span>360 Company</span> - Algorithm Engineer
+      <span>360 Digital Security Group</span> - Large Model Algorithm Engineer
     </div>
   </div>
 
