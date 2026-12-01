@@ -299,26 +299,26 @@ redirect_from:
     <h3>NDR Large Model Distillation</h3>
     <p><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Prepared network alert records and fine-tuned language models for triage in network detection and response (NDR).</li>
-      <li>Structured the model output around HTTP request evidence, HTTP response evidence, and a verdict distinguishing successful attacks, unsuccessful attempts, and false positives.</li>
-      <li>Evaluated verdicts by class to identify errors on underrepresented alerts and cases where the available evidence could support more than one verdict.</li>
-      <li>Separated evidence-supported examples from ambiguous cases during label review, yielding a set of candidates for training and a separate set for further review.</li>
+      <li>Fine-tuned <strong>Qwen3-14B</strong> with LLaMA-Factory in a CoE architecture for network detection and response (NDR) alert triage.</li>
+      <li>Structured model outputs around HTTP request and response evidence and a three-class verdict: successful attack, unsuccessful attempt, or false positive.</li>
+      <li>Used class-level confusion analysis to review underrepresented verdicts and separated examples with sufficient evidence from ambiguous cases before selecting training candidates.</li>
+      <li>In a November 2026 follow-up, identified <strong>65 training candidates from 1,365 targeted reviews</strong>. On the full 10,000-alert set, agreement with the original labels was <strong>77.93%</strong> in review v4 versus <strong>73.80%</strong> in v3, including provisional verdicts.</li>
     </ul>
     <h3>EDR Log Analysis Skills</h3>
     <p><time datetime="2026-09">Sep 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Developed a reusable agent skill for triaging endpoint detection and response (EDR) logs and assigning benign or malicious verdicts.</li>
+      <li>Developed a reusable agent skill for endpoint detection and response (EDR) log triage, producing benign or malicious verdicts with supporting event evidence.</li>
       <li>Standardized evidence reporting so reviewers could trace each verdict back to the underlying endpoint events.</li>
-      <li>Benchmarked the same workflow across agent frameworks and base models, comparing missed detections, false positives, and runtime overhead.</li>
-      <li>Found that framework rankings changed with the base model, with different pairings favoring recall or fewer false alarms.</li>
+      <li>Benchmarked <strong>Claude Code and Codex</strong> with three base models (GLM52, DSv4Pro, and DSv41Flash) on the same <strong>200-sample evaluation set</strong>, comparing missed detections, false positives, and runtime.</li>
+      <li>Achieved <strong>99.0% accuracy</strong> and <strong>98.0% malicious-event recall</strong> with Claude Code and DSv41Flash, the highest-accuracy pairing in the benchmark. Framework rankings varied with the base model.</li>
     </ul>
     <h3>SkillSafe</h3>
     <p><time datetime="2026-10">Oct 2026</time> – Present</p>
     <ul>
       <li>Developing a model that classifies the severity of security risks in agent skills from structured reports.</li>
-      <li>Fine-tuning models with LoRA and refining annotations for adjacent risk levels. Evaluating binary risk detection and severity classification separately.</li>
-      <li>Comparing full-precision and quantized inference, including whether a shared quantized base can serve multiple LoRA adapters.</li>
-      <li>Benchmarked the shared quantized base with existing adapters and observed similar overall classification quality to the full-precision baseline on the same validation set, with a throughput trade-off in that setup.</li>
+      <li>Fine-tuning <strong>Qwen3.5-2B and Qwen3.5-4B</strong> with supervised LoRA training and refining labels at adjacent severity boundaries. Evaluating binary risk detection and five-level severity classification separately.</li>
+      <li>Compared an AWQ-quantized merged model with an RTN-quantized base that can serve multiple LoRA adapters. Benchmarked the 4B RTN base and BF16 baseline with the same adapter.</li>
+      <li>On the same <strong>914-example validation set</strong>, RTN versus BF16 reached <strong>84.14% vs. 83.92%</strong> five-class accuracy and <strong>93.11% vs. 93.22%</strong> binary accuracy. Output throughput was <strong>485 vs. 535 tokens/s</strong>.</li>
     </ul>
   </div>
 </div>
