@@ -43,60 +43,39 @@ redirect_from:
 }
 
 .cv-education {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--global-border-color, #e1e4e8);
 }
 
-.cv-education summary {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  cursor: pointer;
-  list-style: none;
-}
-
-.cv-education summary::-webkit-details-marker {
-  display: none;
-}
-
-.cv-education summary::after {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  margin: 0 0.35rem 0 0.15rem;
-  border-inline-end: 2px solid;
-  border-block-end: 2px solid;
-  transform: rotate(45deg);
-}
-
-.cv-education[open] summary::after {
-  transform: rotate(225deg);
-}
-
-.cv-education summary img {
+.cv-education img {
   width: 2.75rem;
   height: 2.75rem;
   object-fit: contain;
 }
 
+.cv-education-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
 .cv-education-name {
-  display: block;
+  margin: 0;
+  font-size: 1em;
 }
 
 .cv-education-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.85rem;
   font-size: 0.875em;
+  white-space: nowrap;
 }
 
-.cv-education-body {
-  padding: 0 0 0.75rem 3.5rem;
-}
-
-.cv-education-body p {
-  margin: 0 0 0.35rem;
+.cv-education p {
+  margin: 0.25rem 0 0;
 }
 
 @media (max-width: 600px) {
@@ -231,40 +210,32 @@ redirect_from:
 
 # Education
 
-<details class="cv-education">
-  <summary>
-    <img src="{{ base_path }}/images/logos/usm_logo.png" alt="">
-    <span>
-      <strong class="cv-education-name">Universiti Sains Malaysia (USM)</strong>
-      <span class="cv-education-meta">
-        <span>GPA 3.3 / 4.0</span>
-        <span><time datetime="2023-10">Oct 2023</time> – <time datetime="2025-03">Mar 2025</time></span>
-      </span>
-    </span>
-  </summary>
-  <div class="cv-education-body">
+<div class="cv-education">
+  <img src="{{ base_path }}/images/logos/usm_logo.png" alt="">
+  <div>
+    <div class="cv-education-heading">
+      <h2 class="cv-education-name">Universiti Sains Malaysia (USM)</h2>
+      <span class="cv-education-meta">GPA 3.3 / 4.0</span>
+      <span class="cv-education-meta"><time datetime="2023-10">Oct 2023</time> – <time datetime="2025-03">Mar 2025</time></span>
+    </div>
     <p><strong>Master of Computer Science</strong></p>
     <p><strong>Relevant Courses</strong> · Deep Learning, Multimodal Learning, Internet of Things, Algorithm Design</p>
   </div>
-</details>
+</div>
 
-<details class="cv-education">
-  <summary>
-    <img src="{{ base_path }}/images/logos/yit_logo.png" alt="">
-    <span>
-      <strong class="cv-education-name">Yingkou Institute of Technology</strong>
-      <span class="cv-education-meta">
-        <span>GPA 3.2 / 4.0</span>
-        <span><time datetime="2018-09">Sep 2018</time> – <time datetime="2022-06">Jun 2022</time></span>
-      </span>
-    </span>
-  </summary>
-  <div class="cv-education-body">
+<div class="cv-education">
+  <img src="{{ base_path }}/images/logos/yit_logo.png" alt="">
+  <div>
+    <div class="cv-education-heading">
+      <h2 class="cv-education-name">Yingkou Institute of Technology</h2>
+      <span class="cv-education-meta">GPA 3.2 / 4.0</span>
+      <span class="cv-education-meta"><time datetime="2018-09">Sep 2018</time> – <time datetime="2022-06">Jun 2022</time></span>
+    </div>
     <p><strong>Bachelor of Intelligent Science and Technology</strong></p>
-    <p><strong>Honors</strong> · Outstanding Graduate</p>
     <p><strong>Relevant Courses</strong> · Machine Learning, Data Mining, Big Data Analytics, Data Visualization</p>
+    <p><strong>Honors</strong> · Outstanding Graduate</p>
   </div>
-</details>
+</div>
 
 ---
 
@@ -299,7 +270,8 @@ redirect_from:
     <h3>NDR Large Model Distillation</h3>
     <p><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></p>
     <ul>
-      <li>Fine-tuned <strong>Qwen3-14B</strong> with LLaMA-Factory in a CoE architecture for network detection and response (NDR) alert triage.</li>
+      <li>Used <strong>DeepSeek and GPT</strong> to annotate network detection and response (NDR) alerts with evidence-based rationales and final verdicts.</li>
+      <li>Fine-tuned <strong>Qwen3.5-9B</strong> with LLaMA-Factory on reasoning-annotated examples for alert triage.</li>
       <li>Structured model outputs around HTTP request and response evidence and a three-class verdict: successful attack, unsuccessful attempt, or false positive.</li>
       <li>Used class-level confusion analysis to review underrepresented verdicts and separated examples with sufficient evidence from ambiguous cases before selecting training candidates.</li>
       <li>In a November 2026 follow-up, identified <strong>65 training candidates from 1,365 targeted reviews</strong>. On the full 10,000-alert set, agreement with the original labels was <strong>77.93%</strong> in review v4 versus <strong>73.80%</strong> in v3, including provisional verdicts.</li>
