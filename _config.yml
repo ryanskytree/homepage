@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Homepage"
 title_separator          : "-"
 name                     : &name "Xuling Zhang"
-description              : &description "Research interests include Large Language Models, Machine Learning, Graph Neural Networks, Incremental Learning, and Multimodal Learning."   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Research interests include Multimodal Large Language Models, Multi-Agent Collaboration, Continual Learning, Graph Learning, and AI Security."   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://ryanskytree.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "/homepage" # the subpath of your site, e.g. " /blog"
@@ -26,7 +26,7 @@ author:
   avatar           : "profile.png"
   name             : "Xuling Zhang"
   pronouns         : # example: "she/her"  
-  bio              : "Algorithm Engineer at 360 Company, specializing in Multimodal LLMs, Multi-Agent Collaboration, and World Models. Master's from USM."
+  bio              : "Algorithm Engineer at 360 Company. Master's from USM."
   location         : "Beijing"
   employer         : "360 Company"
   uri              : # URL

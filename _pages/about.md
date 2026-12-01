@@ -9,7 +9,7 @@ redirect_from:
 
 ## Biography
 
-I am **Xuling Zhang**, an Algorithm Engineer at 360 Company, with a profound interest in **Multimodal Large Language Models, Multi-Agent Collaboration, and World Models**. My research expertise spans various domains including Graph Machine Learning, Continual Learning, and AI Security, focusing on developing efficient, scalable, and interpretable learning systems.
+I am **Xuling Zhang**, an Algorithm Engineer at 360 Company.
 
 My academic journey includes pursuing a Master of Computer Science at Universiti Sains Malaysia (USM). I had the privilege of being a visiting student at Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, mentored by <a href="https://minyang.me/">Prof. Min Yang</a> and <a href="https://www.xinhai.co/">Prof. Minghuan Tan</a>. Additionally, I gained valuable experience as an intern at The Hong Kong University of Science and Technology (Guangzhou) under the guidance of <a href="https://yangmenglinsite.github.io/">Prof. Menglin Yang</a>. My work has been published in leading conferences such as ICASSP and ICML.
 
@@ -17,35 +17,13 @@ Feel free to reach out to me at <a href="mailto:xling.zhang@outlook.com">xling.z
 
 ---
 
-## Selected Publications
-
-<ul>
-{% assign recent_publications = site.publications | sort: "date" | reverse %}
-{% for publication in recent_publications limit: 3 %}
-  {% assign publication_url = publication.link | default: publication.url %}
-  {% unless publication.link %}
-    {% assign publication_url = publication_url | relative_url %}
-  {% endunless %}
-  <li><a href="{{ publication_url | escape }}">{{ publication.title | escape }}</a> · {{ publication.venue | escape }}</li>
-{% endfor %}
-</ul>
-
-[View all publications]({{ '/publications/' | relative_url }})
-
----
-
 # Research Interests
 
-*   Continual Learning
-*   Continual Graph Learning
-*   Graph Neural Networks (GNNs)
-*   Graph Diffusion Models
-*   Dynamic Graph Learning
-*   AI Security
-*   Endpoint Detection and Response (EDR)
-*   Multimodal Large Language Models
-*   Explainable AI
-*   Retrieval-Augmented Intelligence
+* Multimodal Large Language Models
+* Multi-Agent Collaboration
+* Continual Learning
+* Graph Learning
+* AI Security
 
 ---
 

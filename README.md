@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Algorithm Engineer @ 360 Company</b><br/>
-  Multimodal LLMs · Multi-Agent Collaboration · World Models
+  Multimodal LLMs · Multi-Agent Collaboration · Continual Learning · Graph Learning · AI Security
 </p>
 
 <p align="center">
@@ -23,10 +23,7 @@
 This repository hosts my personal academic & professional homepage, built with the
 [Academic Pages](https://academicpages.github.io/) theme (a Jekyll fork of Minimal Mistakes).
 
-I am an **Algorithm Engineer at 360 Company**, with a strong interest in **Multimodal Large
-Language Models, Multi-Agent Collaboration, and World Models**. My research expertise spans
-Graph Machine Learning, Continual Learning, and AI Security, focusing on developing efficient,
-scalable, and interpretable learning systems.
+I am an **Algorithm Engineer at 360 Company**.
 
 I received my Master of Computer Science from **Universiti Sains Malaysia (USM)**, and have
 worked with the **Shenzhen Institute of Advanced Technology (SIAT), Chinese Academy of Sciences**
@@ -38,12 +35,10 @@ published at venues such as **ICML** and **ICASSP**.
 ## Research Interests
 
 - Multimodal Large Language Models
-- Multi-Agent Collaboration & World Models
-- Continual Learning & Continual Graph Learning
-- Graph Neural Networks & Graph Diffusion Models
-- Dynamic Graph Learning
-- AI Security & Endpoint Detection and Response (EDR)
-- Explainable AI & Retrieval-Augmented Intelligence
+- Multi-Agent Collaboration
+- Continual Learning
+- Graph Learning
+- AI Security
 
 ## Selected Publications
 

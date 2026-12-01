@@ -428,16 +428,11 @@ redirect_from:
 
 # Academic Vision
 
-My long-term research vision centers on **Multimodal World Models** and **Continual AI Systems**. I believe the next frontier of artificial intelligence lies at the intersection of multimodal perception and persistent learning — building agents that can continuously perceive, reason, and adapt across visual, linguistic, and structured modalities without forgetting previously acquired knowledge.
-
-Specifically, I am passionate about:
-
-* **Multimodal Large Language Models (MLLMs):** Developing foundation models that unify vision, language, and structured data understanding, enabling seamless cross-modal reasoning for real-world applications.
-* **World Models & Embodied Intelligence:** Constructing internal world representations that allow AI systems to simulate, predict, and plan in complex, dynamic environments — bridging the gap between perception and action.
-* **Continual & Lifelong Learning:** Designing learning paradigms that enable AI systems to accumulate knowledge over time without catastrophic forgetting, maintaining plasticity for new tasks while preserving stability for old ones.
-* **Trustworthy & Interpretable AI:** Ensuring that as these systems grow more powerful, they remain transparent, robust, and aligned with human values.
-
-I envision a future where AI systems can learn continuously from multimodal streams of experience, build coherent world models, and generalize across tasks and domains — much like humans do. This pursuit drives my work at the intersection of graph learning, multimodal reasoning, and continual adaptation.
+* Multimodal Large Language Models
+* Multi-Agent Collaboration
+* Continual Learning
+* Graph Learning
+* AI Security
 
 ---
 
