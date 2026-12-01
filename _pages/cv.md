@@ -10,211 +10,118 @@ redirect_from:
 {% include base_path %}
 
 <style>
-.cv-entry {
+/* These archive styles are loaded only on the CV page. */
+.archive {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.archive h1, .archive h2, .archive h3, .archive h4 {
+  font-family: inherit;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.archive > h1.page__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  letter-spacing: -0.035em;
+}
+
+.archive > h1:not(.page__title) {
+  margin: 2.4rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--global-border-color);
+  font-size: clamp(1.55rem, 3vw, 1.85rem);
+  letter-spacing: -0.025em;
+  scroll-margin-top: 5rem;
+}
+
+.archive > h2, .cv-entry-content > h2 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 1.3rem;
+}
+
+.cv-entry-content > h2 { margin-top: 0; }
+
+.cv-nav {
   display: flex;
-  align-items: flex-start;
-  gap: 1.2rem;
-  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.875rem;
 }
 
-.cv-entry-logo {
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.archive .cv-nav a { text-underline-offset: 0.2em; }
 
-.cv-entry-logo img {
-  max-width: 64px;
-  max-height: 64px;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.cv-entry-content {
-  flex: 1;
-}
-
-.cv-entry-content h2 {
-  margin-top: 0;
-  margin-bottom: 0.3rem;
-}
-
-.cv-project-label {
-  margin: 0.75rem 0 0.25rem;
-}
-
-.cv-project-label + p,
-.cv-project-label + ul {
-  margin-top: 0;
-}
-
-.cv-education {
+.cv-entry, .cv-education {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  align-items: start;
-  gap: 0.75rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--global-border-color, #e1e4e8);
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  gap: 0.9rem;
+  max-width: 82ch;
+  margin-block: 1rem 1.6rem;
 }
 
-.cv-education img {
-  width: 2.75rem;
-  height: 2.75rem;
+.cv-entry-logo img, .cv-education > img {
+  width: 2.8rem;
+  height: 2.8rem;
   object-fit: contain;
 }
 
 .cv-education-heading {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.15rem 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
 }
 
-.cv-education-name {
-  margin: 0;
-  font-size: 1em;
+.archive .cv-education-name { margin: 0; font-size: 1.12rem; }
+
+.cv-education-meta, .cv-entry-content p:has(time), .cv-entry-content > h2 + p + p {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
 }
 
-.cv-education-meta {
-  font-size: 0.875em;
-  white-space: nowrap;
+.cv-education-meta { white-space: nowrap; }
+.cv-education p, .cv-entry-content p { margin: 0.25rem 0; }
+
+.cv-entry-content h3 {
+  margin: 1.4rem 0 0.35rem;
+  font-size: 1.12rem;
 }
 
-.cv-education p {
-  margin: 0.25rem 0 0;
+.cv-entry-content .cv-project-label {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 0.94rem;
+  font-weight: 650;
 }
+
+.cv-entry-content ul { margin: 0.25rem 0 0.75rem; padding-inline-start: 1.25rem; }
+.cv-entry-content li { margin: 0.25rem 0; }
+.cv-entry-content h3:has(+ p time) { border-top: 1px solid var(--global-border-color); padding-top: 1rem; }
+
+.cv-publication-list .publication-card__poster { display: none; }
+.cv-publication-list .publication-card__meta { margin-bottom: 0.25rem; }
+.cv-publication-list h3 { font-size: 1.08rem; }
 
 @media (max-width: 600px) {
-  .cv-entry {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .cv-entry-logo {
-    margin-bottom: 0.5rem;
-  }
-}
-
-/* Custom CV right-side TOC */
-.cv-page-anchor {
-  position: absolute;
-  top: 0;
-}
-
-.cv-toc-right {
-  position: fixed;
-  top: 96px;
-  right: 24px;
-  width: 220px;
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  background: var(--global-bg-color, #fff);
-  border: 1px solid var(--global-border-color, #e1e4e8);
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  z-index: 1000;
-}
-
-.cv-toc-right h4 {
-  margin: 0 0 0.8rem 0;
-  font-size: 1rem;
-  color: var(--global-text-color, #333);
-}
-
-.cv-toc-right .toc-icon {
-  width: 1.2rem;
-  text-align: center;
-  margin-right: 0.45rem;
-  color: #8b7d73;
-}
-
-.cv-publication-list .publication-card__poster {
-  display: none;
-}
-
-.cv-publication-list .publication-card__meta {
-  margin-bottom: 0.25rem;
-}
-
-.cv-toc-right ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.cv-toc-right li {
-  margin: 0 0 0.35rem 0;
-}
-
-.cv-toc-right a,
-.cv-back-to-top {
-  display: block;
-  width: 100%;
-  color: var(--global-text-color, #555);
-  text-decoration: none;
-  padding: 0.45rem 0.7rem;
-  border-radius: 8px;
-  border-left: 3px solid transparent;
-  transition: all 0.25s ease;
-  box-sizing: border-box;
-}
-
-.cv-toc-right a:hover,
-.cv-back-to-top:hover {
-  color: var(--global-link-color, #0366d6);
-  background: rgba(3, 102, 214, 0.06);
-}
-
-.cv-toc-right a.active {
-  color: var(--global-link-color, #0366d6);
-  background: rgba(3, 102, 214, 0.10);
-  border-left-color: var(--global-link-color, #0366d6);
-  font-weight: 600;
-}
-
-.cv-toc-divider {
-  height: 1px;
-  margin: 0.9rem 0;
-  background: var(--global-border-color, #e1e4e8);
-}
-
-.cv-back-to-top {
-  font-weight: 600;
-}
-
-@media (max-width: 1400px) {
-  .cv-toc-right {
-    right: 12px;
-    width: 200px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .cv-toc-right {
-    display: none;
-  }
+  .cv-entry { display: block; }
+  .cv-entry-logo { float: left; margin-right: 0.65rem; }
+  .cv-entry-logo img { width: 2rem; height: 2rem; }
+  .cv-entry-content h3 { clear: both; }
+  .cv-education { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.65rem; }
+  .cv-education > img { width: 2rem; height: 2rem; }
 }
 </style>
 
-<div id="cv-top" class="cv-page-anchor"></div>
-
-<nav class="cv-toc-right" id="cv-toc">
-  <h4>Contents</h4>
-  <ul>
-    <li><a href="#education"><span class="toc-icon">🎓</span>Education</a></li>
-    <li><a href="#work-experience"><span class="toc-icon">💼</span>Work Experience</a></li>
-    <li><a href="#research-experience"><span class="toc-icon">🔬</span>Research Experience</a></li>
-    <li><a href="#technical-skills"><span class="toc-icon">🛠️</span>Technical Skills</a></li>
-    <li><a href="#awards-and-honors"><span class="toc-icon">🏆</span>Awards and Honors</a></li>
-    <li><a href="#academic-vision"><span class="toc-icon">🌍</span>Academic Vision</a></li>
-    <li><a href="#publications"><span class="toc-icon">📚</span>Publications</a></li>
-  </ul>
-  <div class="cv-toc-divider"></div>
-  <a href="#cv-top" class="cv-back-to-top">↑ Back to Top</a>
+<nav class="cv-nav" id="cv-top" aria-label="CV contents">
+  <a href="#education">Education</a>
+  <a href="#work-experience">Work Experience</a>
+  <a href="#research-experience">Research Experience</a>
+  <a href="#technical-skills">Technical Skills</a>
+  <a href="#awards-and-honors">Awards and Honors</a>
+  <a href="#academic-vision">Academic Vision</a>
+  <a href="#publications">Publications</a>
 </nav>
 
 # Education
@@ -245,8 +152,6 @@ redirect_from:
     <p><strong>Honors</strong> · Outstanding Graduate</p>
   </div>
 </div>
-
----
 
 # Work Experience
 
@@ -382,8 +287,6 @@ redirect_from:
   </div>
 </div>
 
----
-
 # Research Experience
 
 <div class="cv-entry">
@@ -435,8 +338,6 @@ redirect_from:
   </div>
 </div>
 
----
-
 # Technical Skills
 
 **Programming Languages** · Python, C++, SQL
@@ -446,8 +347,6 @@ redirect_from:
 **Research Areas** · Graph Neural Networks, Continual Learning, Large Language Models, Multimodal Learning, AI Security
 
 **Tools** · Linux, Git, LaTeX, Docker, LlamaFactory
-
----
 
 # Awards and Honors
 
@@ -471,8 +370,6 @@ redirect_from:
 * Outstanding Graduate
 * Outstanding Communist Youth League Member
 
----
-
 # Academic Vision
 
 * Multimodal Large Language Models
@@ -481,50 +378,10 @@ redirect_from:
 * Graph Learning
 * AI Security
 
----
-
 # Publications
-======
+
   <div class="cv-publication-list"><ul>{% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul></div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Smooth scrolling for TOC links
-  var tocLinks = document.querySelectorAll('.cv-toc-right a[href^="#"]');
-  tocLinks.forEach(function(link) {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      var targetId = this.getAttribute('href').substring(1);
-      var target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // Highlight current section in TOC on scroll
-  var sections = [];
-  tocLinks.forEach(function(link) {
-    var id = link.getAttribute('href').substring(1);
-    var el = document.getElementById(id);
-    if (el) sections.push({ id: id, el: el, link: link });
-  });
-
-  function updateActive() {
-    var scrollPos = window.scrollY + 120;
-    var current = null;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].el.offsetTop <= scrollPos) {
-        current = sections[i];
-      }
-    }
-    tocLinks.forEach(function(l) { l.classList.remove('active'); });
-    if (current) current.link.classList.add('active');
-  }
-
-  window.addEventListener('scroll', updateActive);
-  updateActive();
-});
-</script>
+[Back to top](#cv-top)
