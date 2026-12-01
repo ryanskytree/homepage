@@ -9,7 +9,7 @@ redirect_from:
 
 ## Biography
 
-I am **Xuling Zhang**, a **Large Model Algorithm Engineer** at 360 Digital Security Group. I train and evaluate language models that help security analysts interpret endpoint logs and triage network alerts. My work also covers multi-agent planning and assessing the security risks of agent skills.
+I am **Xuling Zhang**, a **Large Model Algorithm Engineer** at 360 Digital Security Group. I build and fine-tune multimodal language models and develop ways for agents to plan tasks and select tools. My work also spans model distillation and AI security, including evaluating the risks of skills that agents use.
 
 I earned my **Master of Computer Science** at Universiti Sains Malaysia (USM). As a visiting student at the Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, I worked with [Prof. Min Yang](https://minyang.me/) and [Prof. Minghuan Tan](https://www.xinhai.co/) on multimodal model alignment. At the Hong Kong University of Science and Technology (Guangzhou), I studied continual graph learning under the supervision of [Prof. Menglin Yang](https://yangmenglinsite.github.io/).
 
