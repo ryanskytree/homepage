@@ -48,11 +48,13 @@ redirect_from:
   font-size: 0.875rem;
 }
 
+.cv-nav-icon { display: none; }
+
 .archive .cv-nav a { text-underline-offset: 0.2em; }
 
 @media (min-width: 64em) {
   .archive {
-    --cv-nav-width: 9.25rem;
+    --cv-nav-width: 11rem;
     --cv-nav-gap: 1.5rem;
     padding-inline-end: calc(var(--cv-nav-width) + var(--cv-nav-gap));
   }
@@ -65,12 +67,38 @@ redirect_from:
     margin-inline-end: calc(-1 * (var(--cv-nav-width) + var(--cv-nav-gap)));
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 0.6rem;
-    padding-inline-start: 0.75rem;
-    border-inline-start: 1px solid var(--global-border-color);
+    gap: 0.15rem;
+    padding: 0.4rem;
+    border: 1px solid var(--global-border-color);
+    border-radius: 0.7rem;
+    background: var(--global-bg-color);
     max-height: calc(100vh - 6rem);
     overflow-y: auto;
     box-sizing: border-box;
+  }
+
+  .archive .cv-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border-inline-start: 3px solid transparent;
+    border-radius: 0.35rem;
+    color: var(--global-text-color);
+    font-weight: 550;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .cv-nav-icon { display: inline-block; width: 1.2em; text-align: center; }
+  .archive .cv-nav a:hover, .archive .cv-nav a:focus-visible {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+  .archive .cv-nav a[aria-current="location"] {
+    color: var(--global-link-color);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    border-inline-start-color: currentColor;
+    font-weight: 700;
   }
 
   .archive > #education { margin-top: 0; }
@@ -139,13 +167,13 @@ redirect_from:
 
 <div id="cv-top"></div>
 <nav class="cv-nav" aria-label="CV contents">
-  <a href="#education">Education</a>
-  <a href="#work-experience">Work Experience</a>
-  <a href="#research-experience">Research Experience</a>
-  <a href="#technical-skills">Technical Skills</a>
-  <a href="#awards-and-honors">Awards and Honors</a>
-  <a href="#academic-vision">Academic Vision</a>
-  <a href="#publications">Publications</a>
+  <a href="#education"><span class="cv-nav-icon" aria-hidden="true">🎓</span>Education</a>
+  <a href="#work-experience"><span class="cv-nav-icon" aria-hidden="true">💼</span>Work Experience</a>
+  <a href="#research-experience"><span class="cv-nav-icon" aria-hidden="true">🔬</span>Research Experience</a>
+  <a href="#technical-skills"><span class="cv-nav-icon" aria-hidden="true">🛠️</span>Technical Skills</a>
+  <a href="#awards-and-honors"><span class="cv-nav-icon" aria-hidden="true">🏆</span>Awards and Honors</a>
+  <a href="#academic-vision"><span class="cv-nav-icon" aria-hidden="true">🌍</span>Academic Vision</a>
+  <a href="#publications"><span class="cv-nav-icon" aria-hidden="true">📚</span>Publications</a>
 </nav>
 
 # Education
@@ -154,12 +182,10 @@ redirect_from:
   <img src="{{ base_path }}/images/logos/usm_logo.png" alt="">
   <div>
     <div class="cv-education-heading">
-      <h2 class="cv-education-name">Universiti Sains Malaysia (USM)</h2>
+      <h2 class="cv-education-name"><a href="https://www.usm.my/">Universiti Sains Malaysia (USM)</a></h2>
       <span class="cv-education-meta">GPA 3.3 / 4.0</span>
       <span class="cv-education-meta"><time datetime="2023-10">Oct 2023</time> – <time datetime="2025-03">Mar 2025</time></span>
     </div>
-    <p><strong>Master of Computer Science</strong></p>
-    <p><strong>Relevant Courses</strong> · Deep Learning, Multimodal Learning, Internet of Things, Algorithm Design</p>
   </div>
 </div>
 
@@ -171,9 +197,6 @@ redirect_from:
       <span class="cv-education-meta">GPA 3.2 / 4.0</span>
       <span class="cv-education-meta"><time datetime="2018-09">Sep 2018</time> – <time datetime="2022-06">Jun 2022</time></span>
     </div>
-    <p><strong>Bachelor of Intelligent Science and Technology</strong></p>
-    <p><strong>Relevant Courses</strong> · Machine Learning, Data Mining, Big Data Analytics, Data Visualization</p>
-    <p><strong>Honors</strong> · Outstanding Graduate</p>
   </div>
 </div>
 
@@ -409,3 +432,35 @@ redirect_from:
   {% endfor %}</ul></div>
 
 [Back to top](#cv-top)
+
+<script>
+(() => {
+  const desktop = window.matchMedia('(min-width: 64em)');
+  const sections = Array.from(document.querySelectorAll('.cv-nav a'), link => ({
+    link, heading: document.getElementById(link.hash.slice(1))
+  }));
+  let current;
+  function update() {
+    let next;
+    if (desktop.matches) {
+      const margin = parseFloat(getComputedStyle(sections[0].heading).scrollMarginTop) + 2;
+      next = sections[0].link;
+      for (const {link, heading} of sections) {
+        if (heading.getBoundingClientRect().top > margin) break;
+        next = link;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        next = sections[sections.length - 1].link;
+      }
+    }
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    current = next;
+  }
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
